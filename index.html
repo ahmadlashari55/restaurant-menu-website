@@ -4,8 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Royal Taste Restaurant</title>
+<meta name="description" content="Royal Taste Restaurant — explore our menu of starters, desi main course, desserts and drinks. Fresh, tasty and affordable.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍽️</text></svg>">
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<script>
+// Fallback image (inline SVG) shown if a dish photo ever fails to load.
+const IMG_FALLBACK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%231e293b'/%3E%3Ctext x='200' y='150' font-family='sans-serif' font-size='22' fill='%23facc15' text-anchor='middle'%3ERoyal Taste%3C/text%3E%3C/svg%3E";
+function imgFallback(el){ el.onerror = null; el.src = IMG_FALLBACK; }
+</script>
 
 <style>
 *{
@@ -34,6 +42,7 @@ nav{
     padding:15px 40px;
     background:rgba(0,0,0,0.7);
     backdrop-filter:blur(10px);
+    z-index:10;
 }
 
 nav h2{
@@ -65,7 +74,7 @@ nav input{
 /* HERO */
 .hero{
     height:80vh;
-    background:url('https://source.unsplash.com/1600x900/?restaurant') center/cover;
+    background:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Childs%27_Restaurant_building_interior_%2884200%29.jpg/960px-Childs%27_Restaurant_building_interior_%2884200%29.jpg') center/cover;
     display:flex;
     justify-content:center;
     align-items:center;
@@ -76,6 +85,7 @@ nav input{
     padding:20px;
     border-radius:10px;
     font-size:3rem;
+    text-align:center;
 }
 
 /* MENU */
@@ -113,6 +123,8 @@ nav input{
     width:100%;
     height:180px;
     object-fit:cover;
+    background:#0f172a;
+    display:block;
 }
 
 .content{
@@ -122,6 +134,14 @@ nav input{
 .price{
     color:#facc15;
     margin-top:10px;
+}
+
+.no-results{
+    display:none;
+    text-align:center;
+    padding:40px 10px;
+    font-size:1.1rem;
+    color:#facc15;
 }
 
 /* CONTACT */
@@ -145,11 +165,24 @@ nav input{
     cursor:pointer;
 }
 
+.form-note{
+    margin-top:10px;
+    font-size:0.9rem;
+    color:#94a3b8;
+}
+
 /* FOOTER */
 footer{
     text-align:center;
     padding:20px;
     border-top:1px solid #333;
+}
+
+/* TABLET + MOBILE: keep hover subtle — no 3D tilt on touch screens */
+@media(max-width:768px){
+    .card:hover{
+        transform:scale(1.02);
+    }
 }
 
 /* MOBILE */
@@ -162,6 +195,10 @@ footer{
     nav ul{
         flex-direction:column;
         align-items:center;
+    }
+
+    .hero h1{
+        font-size:2rem;
     }
 }
 </style>
@@ -177,7 +214,7 @@ footer{
         <li><a href="#menu">Menu</a></li>
         <li><a href="#contact">Contact</a></li>
     </ul>
-    <input type="text" id="search" placeholder="Search...">
+    <input type="text" id="search" placeholder="Search dishes...">
 </nav>
 
 <!-- HOME -->
@@ -190,45 +227,53 @@ footer{
 
     <div class="category"><h2>Starters</h2></div>
     <div class="grid">
-        <div class="card" data-name="soup"><img src="https://source.unsplash.com/400x300/?soup"><div class="content"><h3>Chicken Soup</h3><p>Hot soup</p><div class="price">250</div></div></div>
-        <div class="card" data-name="fries"><img src="https://source.unsplash.com/400x300/?fries"><div class="content"><h3>Fries</h3><p>Crispy</p><div class="price">200</div></div></div>
-        <div class="card" data-name="rolls"><img src="https://source.unsplash.com/400x300/?spring-rolls"><div class="content"><h3>Spring Rolls</h3><p>Delicious</p><div class="price">300</div></div></div>
-        <div class="card" data-name="nuggets"><img src="https://source.unsplash.com/400x300/?nuggets"><div class="content"><h3>Chicken Nuggets</h3><p>Crunchy</p><div class="price">350</div></div></div>
+        <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Bowl_of_Vietnamese_chicken_soup_with_chili_paste.jpg" alt="Chicken Soup" loading="lazy" onerror="imgFallback(this)"><div class="content"><h3>Chicken Soup</h3><p>Slow-cooked chicken broth with soft vegetables, served steaming hot.</p><div class="price">Rs 250</div></div></div>
+        <div class="card"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Cajun_fries_from_Popeyes_Louisiana_Kitchen%2C_Stratford%2C_Ontario%2C_2025-08-04.jpg/960px-Cajun_fries_from_Popeyes_Louisiana_Kitchen%2C_Stratford%2C_Ontario%2C_2025-08-04.jpg" alt="Fries" loading="lazy" onerror="imgFallback(this)"><div class="content"><h3>Fries</h3><p>Golden, crispy French fries with a light sprinkle of salt.</p><div class="price">Rs 200</div></div></div>
+        <div class="card"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Golden_Vegetable_Spring_Rolls_Served_with_Dipping_Sauce.jpg/960px-Golden_Vegetable_Spring_Rolls_Served_with_Dipping_Sauce.jpg" alt="Spring Rolls" loading="lazy" onerror="imgFallback(this)"><div class="content"><h3>Spring Rolls</h3><p>Crunchy vegetable spring rolls served with sweet chilli dipping sauce.</p><div class="price">Rs 300</div></div></div>
+        <div class="card"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Chicken_nuggets_on_a_plate.jpg/960px-Chicken_nuggets_on_a_plate.jpg" alt="Chicken Nuggets" loading="lazy" onerror="imgFallback(this)"><div class="content"><h3>Chicken Nuggets</h3><p>Crispy golden chicken nuggets, crunchy outside and tender inside.</p><div class="price">Rs 350</div></div></div>
     </div>
 
     <div class="category"><h2>Main Course</h2></div>
     <div class="grid">
-        <div class="card" data-name="biryani"><img src="https://source.unsplash.com/400x300/?biryani"><div class="content"><h3>Biryani</h3><p>Spicy</p><div class="price">450</div></div></div>
-        <div class="card" data-name="karahi"><img src="https://source.unsplash.com/400x300/?karahi"><div class="content"><h3>Karahi</h3><p>Desi</p><div class="price">900</div></div></div>
-        <div class="card" data-name="burger"><img src="https://source.unsplash.com/400x300/?burger"><div class="content"><h3>Burger</h3><p>Juicy</p><div class="price">500</div></div></div>
-        <div class="card" data-name="pizza"><img src="https://source.unsplash.com/400x300/?pizza"><div class="content"><h3>Pizza</h3><p>Cheesy</p><div class="price">1000</div></div></div>
-        <div class="card" data-name="steak"><img src="https://source.unsplash.com/400x300/?steak"><div class="content"><h3>Steak</h3><p>Grilled</p><div class="price">1500</div></div></div>
+        <div class="card"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/A_home_made_plate_of_mutton_biryani_served_with_chicken_kassa_cooked_in_the_bengali_style.jpg/960px-A_home_made_plate_of_mutton_biryani_served_with_chicken_kassa_cooked_in_the_bengali_style.jpg" alt="Biryani" loading="lazy" onerror="imgFallback(this)"><div class="content"><h3>Biryani</h3><p>Fragrant basmati rice layered with spiced chicken, served with raita.</p><div class="price">Rs 450</div></div></div>
+        <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/4/47/Chicken_Biryani%2C_Karahi_Chicken_%26_Chicken_Keema_plate.jpg" alt="Karahi" loading="lazy" onerror="imgFallback(this)"><div class="content"><h3>Karahi</h3><p>Traditional desi chicken karahi cooked with green chillies and ginger.</p><div class="price">Rs 900</div></div></div>
+        <div class="card"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Big_Mac_hamburger.jpg/960px-Big_Mac_hamburger.jpg" alt="Burger" loading="lazy" onerror="imgFallback(this)"><div class="content"><h3>Burger</h3><p>Juicy grilled beef patty with cheese, fresh salad and our house sauce.</p><div class="price">Rs 500</div></div></div>
+        <div class="card"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Eq_it-na_pizza-margherita_sep2005_sml.jpg/960px-Eq_it-na_pizza-margherita_sep2005_sml.jpg" alt="Pizza" loading="lazy" onerror="imgFallback(this)"><div class="content"><h3>Pizza</h3><p>Wood-fired pizza with melted mozzarella, tomato sauce and fresh toppings.</p><div class="price">Rs 1000</div></div></div>
+        <div class="card"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Charcoal_Steak.jpg/960px-Charcoal_Steak.jpg" alt="Steak" loading="lazy" onerror="imgFallback(this)"><div class="content"><h3>Steak</h3><p>Grilled beef steak, juicy and tender, served with fries and sauce.</p><div class="price">Rs 1500</div></div></div>
     </div>
 
     <div class="category"><h2>Desserts</h2></div>
     <div class="grid">
-        <div class="card" data-name="cake"><img src="https://source.unsplash.com/400x300/?cake"><div class="content"><h3>Cake</h3><p>Sweet</p><div class="price">300</div></div></div>
-        <div class="card" data-name="icecream"><img src="https://source.unsplash.com/400x300/?icecream"><div class="content"><h3>Ice Cream</h3><p>Cold</p><div class="price">200</div></div></div>
-        <div class="card" data-name="donut"><img src="https://source.unsplash.com/400x300/?donut"><div class="content"><h3>Donut</h3><p>Soft</p><div class="price">150</div></div></div>
+        <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/300x300_choc_rose_cake.jpg" alt="Cake" loading="lazy" onerror="imgFallback(this)"><div class="content"><h3>Cake</h3><p>Rich chocolate cake with a soft sponge and creamy chocolate frosting.</p><div class="price">Rs 300</div></div></div>
+        <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/a/ae/StrawberrySundae.jpg" alt="Ice Cream" loading="lazy" onerror="imgFallback(this)"><div class="content"><h3>Ice Cream</h3><p>Creamy strawberry sundae topped with sauce and a cherry.</p><div class="price">Rs 200</div></div></div>
+        <div class="card"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Chocolate_donuts_1.jpg/960px-Chocolate_donuts_1.jpg" alt="Donut" loading="lazy" onerror="imgFallback(this)"><div class="content"><h3>Donut</h3><p>Soft chocolate-glazed donuts, fresh and sweet.</p><div class="price">Rs 150</div></div></div>
     </div>
 
     <div class="category"><h2>Drinks</h2></div>
     <div class="grid">
-        <div class="card" data-name="cola"><img src="https://source.unsplash.com/400x300/?cola"><div class="content"><h3>Cola</h3><p>Cold drink</p><div class="price">120</div></div></div>
-        <div class="card" data-name="juice"><img src="https://source.unsplash.com/400x300/?juice"><div class="content"><h3>Juice</h3><p>Fresh</p><div class="price">180</div></div></div>
-        <div class="card" data-name="shake"><img src="https://source.unsplash.com/400x300/?milkshake"><div class="content"><h3>Milkshake</h3><p>Sweet</p><div class="price">250</div></div></div>
-        <div class="card" data-name="coffee"><img src="https://source.unsplash.com/400x300/?coffee"><div class="content"><h3>Coffee</h3><p>Hot</p><div class="price">200</div></div></div>
+        <div class="card"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/15-09-26-RalfR-WLC-0098_-_Coca-Cola_glass_bottle_%28Germany%29.jpg/960px-15-09-26-RalfR-WLC-0098_-_Coca-Cola_glass_bottle_%28Germany%29.jpg" alt="Cola" loading="lazy" onerror="imgFallback(this)"><div class="content"><h3>Cola</h3><p>Chilled cola served ice-cold in a glass bottle.</p><div class="price">Rs 120</div></div></div>
+        <div class="card"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/%28a_glass_of_orange_juice_bread_with_and_jelly_and_a_waffle%29.jpg/960px-%28a_glass_of_orange_juice_bread_with_and_jelly_and_a_waffle%29.jpg" alt="Juice" loading="lazy" onerror="imgFallback(this)"><div class="content"><h3>Juice</h3><p>Freshly squeezed orange juice, no added sugar.</p><div class="price">Rs 180</div></div></div>
+        <div class="card"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Burger_King_Chocolate_Milkshake_%2843925151774%29.jpg/960px-Burger_King_Chocolate_Milkshake_%2843925151774%29.jpg" alt="Milkshake" loading="lazy" onerror="imgFallback(this)"><div class="content"><h3>Milkshake</h3><p>Thick chocolate milkshake blended with ice cream.</p><div class="price">Rs 250</div></div></div>
+        <div class="card"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/A_small_cup_of_coffee.JPG/960px-A_small_cup_of_coffee.JPG" alt="Coffee" loading="lazy" onerror="imgFallback(this)"><div class="content"><h3>Coffee</h3><p>Freshly brewed hot coffee, rich and aromatic.</p><div class="price">Rs 200</div></div></div>
     </div>
+
+    <p class="no-results" id="noResults">No dishes found — try another search.</p>
 
 </div>
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
     <h2>Contact Us</h2>
-    <input type="text" placeholder="Your Name"><br>
-    <input type="email" placeholder="Your Email"><br>
-    <textarea placeholder="Your Message"></textarea><br>
-    <button>Send Message</button>
+    <form action="https://formsubmit.co/ahmadrazalashari5@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Royal Taste — new message">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://ahmadlashari55.github.io/restaurant-menu-website/">
+        <input type="text" name="name" placeholder="Your Name" required><br>
+        <input type="email" name="email" placeholder="Your Email" required><br>
+        <textarea name="message" placeholder="Your Message" required></textarea><br>
+        <button type="submit">Send Message</button>
+    </form>
+    <p class="form-note">We usually reply within 24 hours.</p>
 </section>
 
 <footer>
@@ -236,11 +281,30 @@ footer{
 </footer>
 
 <script>
+// Search matches the visible dish name AND description (case-insensitive).
+// Empty categories hide themselves; a "no results" message appears when nothing matches.
 document.getElementById("search").addEventListener("keyup", function(){
-    let value = this.value.toLowerCase();
-    document.querySelectorAll(".card").forEach(card=>{
-        card.style.display = card.dataset.name.includes(value) ? "block":"none";
+    const value = this.value.trim().toLowerCase();
+    const noResults = document.getElementById("noResults");
+    let anyVisible = false;
+
+    document.querySelectorAll(".category").forEach(function(cat){
+        const grid = cat.nextElementSibling;
+        let catVisible = false;
+        if (grid && grid.classList.contains("grid")) {
+            grid.querySelectorAll(".card").forEach(function(card){
+                const text = card.textContent.toLowerCase();
+                const show = text.includes(value);
+                card.style.display = show ? "" : "none";
+                if (show) catVisible = true;
+            });
+            grid.style.display = catVisible ? "" : "none";
+        }
+        cat.style.display = catVisible ? "" : "none";
+        if (catVisible) anyVisible = true;
     });
+
+    noResults.style.display = anyVisible ? "none" : "block";
 });
 </script>
 <script src="//code.tidio.co/zhuflocqr5quaj2m0in6io92xeblnzcg.js" async></script>
